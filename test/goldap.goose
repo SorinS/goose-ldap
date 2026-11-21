@@ -6,8 +6,10 @@
 // or refused, and compared as Equal, EqualFold and AncestorOf compare.
 import std;
 import ldap from "..";
-import bignum from "SorinS/bigmongoose@v0.7.0";
-import asn1 from "SorinS/asn1goose@v0.7.0";
+import entropy from "SorinS/entropygoose@v0.9.1";
+import net from "SorinS/netgoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
 import ldap.filter;
 import ldap.dn;
 import ldap.conn;

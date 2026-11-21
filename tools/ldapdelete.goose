@@ -9,19 +9,21 @@ import std;
 import os;
 import base64;
 import ldap from "..";
-import bignum from "SorinS/bigmongoose@v0.7.0";
-import asn1 from "SorinS/asn1goose@v0.7.0";
-import x509 from "SorinS/x509goose@v0.7.0";
-import tls from "SorinS/tlsgoose@v0.7.0";
+import entropy from "SorinS/entropygoose@v0.9.1";
+import net from "SorinS/netgoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
+import x509 from "SorinS/x509goose@v0.9.1";
+import sys from "SorinS/osgoose@v0.9.1";
+import tls from "SorinS/tlsgoose@v0.9.1";
 import ldap.conn;
 import ldap.ldif;
 import ldap.dn;
 import ldap.filter;
-import .sysnet;
 import .cli;
 
 fn usage(o: const cli::Opts&) -> i32 {
-    sysnet::eprint(str("usage: ", o.prog, " [options] [-r] [-c] [-f file] [dn...]\nDelete options:\n  -r          delete recursively\n  -c          continue after errors\n  -f file     read the DNs from file\n", cli::COMMON_USAGE));
+    write_stderr(str("usage: ", o.prog, " [options] [-r] [-c] [-f file] [dn...]\nDelete options:\n  -r          delete recursively\n  -c          continue after errors\n  -f file     read the DNs from file\n", cli::COMMON_USAGE));
     return 2;
 }
 
@@ -44,7 +46,7 @@ fn below(o: const cli::Opts&, l: cli::Link&, cfg: const tls::ClientConfig&, c: l
             // As ldapdelete -r: the search's failure said, and the entry
             // itself deleted all the same.
             let rc = ldap::result_code(msgs, m);
-            if rc != 0 { sysnet::eprint(str("ldap_search: ", cli::err2string(rc), " (", rc, ")\n")); }
+            if rc != 0 { write_stderr(str("ldap_search: ", cli::err2string(rc), " (", rc, ")\n")); }
         }
         if m.op != ldap::OP_SEARCH_ENTRY { continue; }
         let e = ldap::entry_dn(msgs, m);

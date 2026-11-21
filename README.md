@@ -34,9 +34,11 @@ socket, and TLS ([tlsgoose](https://github.com/SorinS/tlsgoose) in `tools/`).
   writes them; change records read as its ldapmodify reads them.
 
 ```goose
-import ldap from "SorinS/ldapgoose@v0.7.0";
-import bignum from "SorinS/bigmongoose@v0.7.0";   // ldap needs it; the root declares it
-import asn1 from "SorinS/asn1goose@v0.7.0";
+import ldap from "SorinS/ldapgoose@v0.9.1";
+import entropy from "SorinS/entropygoose@v0.9.1";   // ldap needs it; the root declares it
+import net from "SorinS/netgoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
 import ldap.conn;
 
 var c = ldap::client();
@@ -158,8 +160,8 @@ system's roots), `LDAPTLS_REQCERT` (`never` or `allow` turn checking
 off), `LDAPTLS_CERT` and `LDAPTLS_KEY` (a client certificate, for
 EXTERNAL); `LDAPURI` and `LDAPBINDDN` stand in for `-H` and `-D`.
 Without `-x`, `-D`, `-w` or `-Y` there is no bind (OpenLDAP's would be
-SASL). tools/net.c is their operating-system part (TCP and Unix
-sockets, the terminal), for macOS and Linux.
+SASL). Their sockets are gslib's net (TCP, and Unix-domain for ldapi://)
+and the password prompt sys's terminal, so they run on Windows too.
 
 ## Examples
 

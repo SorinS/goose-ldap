@@ -10,19 +10,21 @@ import std;
 import os;
 import base64;
 import ldap from "..";
-import bignum from "SorinS/bigmongoose@v0.7.0";
-import asn1 from "SorinS/asn1goose@v0.7.0";
-import x509 from "SorinS/x509goose@v0.7.0";
-import tls from "SorinS/tlsgoose@v0.7.0";
+import entropy from "SorinS/entropygoose@v0.9.1";
+import net from "SorinS/netgoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
+import x509 from "SorinS/x509goose@v0.9.1";
+import sys from "SorinS/osgoose@v0.9.1";
+import tls from "SorinS/tlsgoose@v0.9.1";
 import ldap.conn;
 import ldap.ldif;
 import ldap.dn;
 import ldap.filter;
-import .sysnet;
 import .cli;
 
 fn usage(o: const cli::Opts&) -> i32 {
-    sysnet::eprint(str("usage: ", o.prog, " [options] [user]\nPassword options:\n  -a old      the old password\n  -A          prompt for the old password\n  -t file     read the old password from file\n  -s new      the new password\n  -S          prompt for the new password\n  -T file     read the new password from file\n", cli::COMMON_USAGE));
+    write_stderr(str("usage: ", o.prog, " [options] [user]\nPassword options:\n  -a old      the old password\n  -A          prompt for the old password\n  -t file     read the old password from file\n  -s new      the new password\n  -S          prompt for the new password\n  -T file     read the new password from file\n", cli::COMMON_USAGE));
     return 2;
 }
 
@@ -60,16 +62,16 @@ fn run() -> i32 {
         i++;
     }
     if ask_old {
-        let p, ok = sysnet::secret("Old password: ");
+        let p, ok = cli::secret("Old password: ");
         if !ok { return cli::fail(o, "cannot read the password"); }
         old.clear();
         old.append(p);
     }
     if ask_new {
-        let p, ok = sysnet::secret("New password: ");
-        let q, ok2 = sysnet::secret("Re-enter new password: ");
+        let p, ok = cli::secret("New password: ");
+        let q, ok2 = cli::secret("Re-enter new password: ");
         if !ok || !ok2 { return cli::fail(o, "cannot read the password"); }
-        if p != q { sysnet::eprint("passwords do not match\n"); return 1; }
+        if p != q { write_stderr("passwords do not match\n"); return 1; }
         new.clear();
         new.append(p);
     }

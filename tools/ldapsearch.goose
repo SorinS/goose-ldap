@@ -12,19 +12,21 @@ import std;
 import os;
 import base64;
 import ldap from "..";
-import bignum from "SorinS/bigmongoose@v0.7.0";
-import asn1 from "SorinS/asn1goose@v0.7.0";
-import x509 from "SorinS/x509goose@v0.7.0";
-import tls from "SorinS/tlsgoose@v0.7.0";
+import entropy from "SorinS/entropygoose@v0.9.1";
+import net from "SorinS/netgoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
+import x509 from "SorinS/x509goose@v0.9.1";
+import sys from "SorinS/osgoose@v0.9.1";
+import tls from "SorinS/tlsgoose@v0.9.1";
 import ldap.conn;
 import ldap.ldif;
 import ldap.dn;
 import ldap.filter;
-import .sysnet;
 import .cli;
 
 fn usage(o: const cli::Opts&) -> i32 {
-    sysnet::eprint(str("usage: ", o.prog, " [options] [filter [attributes...]]\nSearch options:\n  -b base     base DN\n  -s scope    base, one, sub (the default) or children\n  -a deref    never (the default), search, find or always\n  -z limit    size limit\n  -l limit    time limit, in seconds\n  -A          attribute names only\n  -L[L[L]]    LDIFv1; without comments; without the version\n  -E ext      search control: [!]pr=<size>[/noprompt], [!]sss=[-]attr[:rule][/...]\n", cli::COMMON_USAGE));
+    write_stderr(str("usage: ", o.prog, " [options] [filter [attributes...]]\nSearch options:\n  -b base     base DN\n  -s scope    base, one, sub (the default) or children\n  -a deref    never (the default), search, find or always\n  -z limit    size limit\n  -l limit    time limit, in seconds\n  -A          attribute names only\n  -L[L[L]]    LDIFv1; without comments; without the version\n  -E ext      search control: [!]pr=<size>[/noprompt], [!]sss=[-]attr[:rule][/...]\n", cli::COMMON_USAGE));
     return 2;
 }
 
@@ -260,7 +262,7 @@ fn run() -> i32 {
                         if matched.len > 0 { format(e, "Matched DN: ", matched, "\n"); }
                         if message.len > 0 { format(e, "Additional information: ", message, "\n"); }
                         for u in ldap::referrals(msgs, m) { format(e, "Referral: ", u, "\n"); }
-                        sysnet::eprint(e);
+                        write_stderr(e);
                     }
                     next_cookie.append(ldap::paging_cookie(msgs, m));
                     if page > 0 && level == 0 {
