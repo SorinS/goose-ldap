@@ -34,11 +34,11 @@ socket, and TLS ([tlsgoose](https://github.com/SorinS/tlsgoose) in `tools/`).
   writes them; change records read as its ldapmodify reads them.
 
 ```goose
-import ldap from "SorinS/ldapgoose@v0.9.4";
-import entropy from "SorinS/entropygoose@v0.9.4";   // ldap needs it; the root declares it
-import net from "SorinS/netgoose@v0.9.4";
-import bignum from "SorinS/bigmongoose@v0.9.4";
-import asn1 from "SorinS/asn1goose@v0.9.4";
+import ldap from "SorinS/ldapgoose@v0.9.5";
+import entropy from "SorinS/entropygoose@v0.9.5";   // ldap needs it; the root declares it
+import net from "SorinS/netgoose@v0.9.5";
+import bignum from "SorinS/bigmongoose@v0.9.5";
+import asn1 from "SorinS/asn1goose@v0.9.5";
 import ldap.conn;
 
 var c = ldap::client();
