@@ -12,9 +12,10 @@
 namespace ldap;
 
 import std;
-import net from "SorinS/netgoose@v0.9.5";
-import bignum from "SorinS/bigmongoose@v0.9.5";
-import asn1 from "SorinS/asn1goose@v0.9.5";
+import crypto from "SorinS/goose-crypto@v0.9.6";
+import net from "SorinS/netgoose@v0.9.6";
+import crypto.asn1;
+import crypto.bignum;
 
 // protocolOp tags (RFC 4511 §4.2-4.14): [APPLICATION n], as identifier octets.
 let OP_BIND_REQUEST: u32 = 0x60;

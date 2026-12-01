@@ -32,9 +32,9 @@ namespace ldap;
 import std;
 import ldap;
 import filter;
-import asn1;
-import bignum;
-import bignum.md5;
+import crypto.asn1;
+import crypto.bignum;
+import crypto.bignum.md5;
 
 let ST_OPEN: i64 = 0;
 let ST_STARTTLS: i64 = 1;      // StartTLS sent; nothing else until its response
