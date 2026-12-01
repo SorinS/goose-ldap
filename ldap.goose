@@ -12,7 +12,7 @@
 namespace ldap;
 
 import std;
-import crypto from "SorinS/goose-crypto@v0.9.6";
+import crypto from "SorinS/goose-crypto@v0.9.8";
 import net from "SorinS/netgoose@v0.9.6";
 import crypto.asn1;
 import crypto.bignum;

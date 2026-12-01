@@ -2,10 +2,10 @@
 
 LDAPv3 (RFC 4511) for the Goose language, a client as Go's
 [go-ldap](https://github.com/go-ldap/ldap) (v3.4.4) has it, on
-[asn1](https://github.com/SorinS/goose-crypto/tree/v0.9.6/asn1) for the BER and [bignum](https://github.com/SorinS/goose-crypto/tree/v0.9.6/bignum)
+[asn1](https://github.com/SorinS/goose-crypto/tree/v0.9.8/asn1) for the BER and [bignum](https://github.com/SorinS/goose-crypto/tree/v0.9.8/bignum)
 for DIGEST-MD5. Nothing here does I/O: a connection writes the requests
 to a byte builder and is fed the bytes that arrive; the caller owns the
-socket, and TLS ([goose-crypto's tls](https://github.com/SorinS/goose-crypto/tree/v0.9.6/tls) in `tools/`).
+socket, and TLS ([goose-crypto's tls](https://github.com/SorinS/goose-crypto/tree/v0.9.8/tls) in `tools/`).
 
 - **`ldap`**: the protocol's numbers; result codes with go-ldap's names
   (`result_name`) and its error text (`error_text`: `LDAP Result Code 49
@@ -35,7 +35,7 @@ socket, and TLS ([goose-crypto's tls](https://github.com/SorinS/goose-crypto/tre
 
 ```goose
 import ldap from "SorinS/ldapgoose@v0.9.6";
-import crypto from "SorinS/goose-crypto@v0.9.6";   // ldap needs it; the root declares it
+import crypto from "SorinS/goose-crypto@v0.9.8";   // ldap needs it; the root declares it
 import net from "SorinS/netgoose@v0.9.6";
 import ldap.conn;
 
