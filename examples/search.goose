@@ -2,7 +2,7 @@
 // LDIF, as ldapsearch prints them. The URL says where and what: host,
 // port, base DN, attributes, scope and filter (RFC 4516); a bind DN and
 // password are optional (else the search is anonymous). Plain ldap://
-// only: for ldaps:// or StartTLS the bytes would go through tlsgoose, as
+// only: for ldaps:// or StartTLS the bytes would go through goose-crypto's tls, as
 // the goose-ldap* tools in net/ldap/tools do. The socket is gslib's net
 // module's (net::dial); ldap itself does no I/O.
 //
@@ -13,7 +13,7 @@ import std;
 import os;
 import ldap from "..";
 import crypto from "SorinS/goose-crypto@v0.9.8";
-import net from "SorinS/netgoose@v0.9.8";
+import net from "SorinS/goose-net@v0.9.8";
 import crypto.asn1;
 import crypto.bignum;
 import ldap.conn;
